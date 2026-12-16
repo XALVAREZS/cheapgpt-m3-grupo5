@@ -122,6 +122,8 @@ class ExcuseService:
             compensation += " (y otro mas, por cliente reincidente)"
         if days_down > 7:
             compensation += " + un mes de descuento"
+        if severity == "apocaliptica":
+            compensation += " (x2, por apocalipsis)"
         outage = Outage(service, severity, days_down)
         self._counter += 1
         excuse = Excuse(

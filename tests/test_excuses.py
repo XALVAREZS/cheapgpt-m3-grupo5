@@ -94,3 +94,15 @@ def test_repeat_customer_gets_extra_compensation():
 )
 def test_long_outage_adds_discount(days_down, compensation):
     assert _generate("gratis", 0, "chat", "leve", days_down).compensation == compensation
+
+
+@pytest.mark.parametrize(
+    "severity, compensation",
+    [
+        ("apocaliptica", "un sticker de cheapGPT (x2, por apocalipsis)"),
+        ("grave", "un sticker de cheapGPT"),
+        ("leve", "un sticker de cheapGPT"),
+    ],
+)
+def test_apocalyptic_outage_doubles_compensation(severity, compensation):
+    assert _generate("gratis", 0, "chat", severity, 0).compensation == compensation
