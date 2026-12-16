@@ -73,3 +73,14 @@ def test_numbers_and_most_affected_service():
     assert service.generate(ana, "chat", "leve", 0).number == 2
     service.generate(ana, "planes", "grave", 1)
     assert service.most_affected_service() == "planes"
+
+@pytest.mark.parametrize(
+    "severity, compensation",
+    [
+        ("apocaliptica", "un sticker de cheapGPT (x2, por apocalipsis)"),
+        ("grave", "un sticker de cheapGPT"),
+        ("leve", "un sticker de cheapGPT"),
+    ],
+)
+def test_apocalyptic_outage_doubles_compensation(severity, compensation):
+    assert _generate("gratis", 0, "chat", severity, 0).compensation == compensation
