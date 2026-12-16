@@ -83,3 +83,14 @@ def test_repeat_customer_gets_extra_compensation():
         "un sticker de cheapGPT (y otro mas, por cliente reincidente)"
     )
     assert service.generate(beto, "chat", "leve", 0).compensation == "un sticker de cheapGPT"
+
+
+@pytest.mark.parametrize(
+    "days_down, compensation",
+    [
+        (8, "un sticker de cheapGPT + un mes de descuento"),
+        (7, "un sticker de cheapGPT"),
+    ],
+)
+def test_long_outage_adds_discount(days_down, compensation):
+    assert _generate("gratis", 0, "chat", "leve", days_down).compensation == compensation
