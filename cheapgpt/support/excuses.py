@@ -117,6 +117,9 @@ class ExcuseService:
         if severity not in BASE_REPAIR_DAYS:
             raise ValueError(f"Gravedad invalida: {severity}")
 
+        compensation = customer.compensation()
+        if any(previous.customer_name == customer.name for previous in self._history):
+            compensation += " (y otro mas, por cliente reincidente)"
         outage = Outage(service, severity, days_down)
         self._counter += 1
         excuse = Excuse(
@@ -128,7 +131,7 @@ class ExcuseService:
             days_down=days_down,
             reason=outage.reason(),
             repair_days=outage.repair_days() * customer.patience_factor(),
-            compensation=customer.compensation(),
+            compensation=compensation,
         )
         self._history.append(excuse)
         return excuse
